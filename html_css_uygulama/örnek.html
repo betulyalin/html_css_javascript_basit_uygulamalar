@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Başlangıç Örneği</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset - Varsayılan boşlukları sıfırlama */
+        * {
+            box-sizing: border-box; /* Padding ve border genişliğe dahil olsun */
+        }
+        body, ul, li, h1, h2, h3, p {
+            margin: 0;
+            padding: 0;
+            list-style: none; /* Liste maddelerini kaldır */
+        }
+        a {
+            text-decoration: none; /* Link alt çizgilerini kaldır */
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif; /* Genel yazı tipi */
+            height: 100vh; /* Ekranın tamamını kapla */
+            overflow: hidden; /* Sayfa genelinde scroll çıkmasın, içerikte çıksın */
+        }
+
+        /* --- Header (Üst Kısım) --- */
+        header {
+            background-color: #fff;
+            height: 60px;
+            border-bottom: 1px solid #ddd;
+            display: flex; /* İçindekileri yan yana diz */
+            align-items: center; /* Dikeyde ortala */
+            justify-content: space-between; /* Sağa ve sola yasla */
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700; /* Kalın */
+            color: #333;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex; /* Menüleri yan yana diz */
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #666;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #000;
+        }
+
+        /* --- Container (Ana Taşıyıcı) --- */
+        .container {
+            display: flex; /* Sidebar ve Content yan yana */
+            height: calc(100% - 60px); /* Header hariç kalan yükseklik */
+        }
+
+        /* --- Sidebar (Sol Menü) --- */
+        .sidebar {
+            width: 300px; /* Sabit genişlik */
+            border-right: 1px solid #ddd;
+            background-color: #f9f9f9;
+            overflow-y: auto; /* İçerik taşarsa sadece burada scroll çıksın */
+            padding: 20px 0;
+            flex-shrink: 0; /* Küçülmesini engelle */
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #eee;
+        }
+
+        /* --- Content (İçerik Alanı) --- */
+        .content {
+            flex: 1; /* Kalan tüm boşluğu kapla */
+            padding: 40px;
+            overflow-y: auto; /* İçerik taşarsa scroll çıksın */
+        }
+
+        .content h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .content h2 {
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #444;
+            /* Sticky Header Örneği */
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            padding: 10px 0;
+            z-index: 10;
+        }
+
+        .content p {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .content code {
+            background-color: #333;
+            color: #bada55;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* --- Responsive (Mobil Uyumluluk) --- */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column; /* Mobilde alt alta dizilsin */
+            }
+
+            .sidebar {
+                width: 100%; /* Genişlik %100 olsun */
+                height: auto;
+                max-height: 200px; /* Sidebar çok uzamasın */
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+                order: 2; /* İçerik (content) önce gelsin diye sidebar'ı alta alabiliriz */
+            }
+
+            .content {
+                order: 1; /* İçeriği üste al */
+                padding: 20px;
+            }
+
+            /* Mobilde Header düzeni */
+            header {
+                padding: 0 10px;
+            }
+            .logo {
+                font-size: 20px;
+            }
+            nav ul li a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PROTOTURK</div>
+        <nav>
+            <ul>
+                <li><a href="#">Anasayfa</a></li>
+                <li><a href="#">Dersler</a></li>
+                <li><a href="#">Makaleler</a></li>
+                <li><a href="#">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <div class="sidebar">
+            <ul>
+                <li><a href="#">CSS Nedir?</a></li>
+                <li><a href="#">Seçiciler</a></li>
+                <li><a href="#">Renkler</a></li>
+                <li><a href="#">Kutu Modeli</a></li>
+                <li><a href="#">Yazı Tipleri</a></li>
+                <li><a href="#">Arkaplan İşlemleri</a></li>
+                <li><a href="#">Flexbox Yapısı</a></li>
+                <li><a href="#">Responsive Tasarım</a></li>
+                <li><a href="#">Position Özelliği</a></li>
+                <li><a href="#">Pseudo-elementler</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <h1>CSS Derslerine Hoşgeldiniz</h1>
+            <p>Bu sayfa, videoda anlatılan <code>Flexbox</code> yapısı kullanılarak oluşturulmuştur. Sol tarafta sabit bir menü, üstte sabit bir header ve ortada kaydırılabilir bir içerik alanı bulunmaktadır.</p>
+
+            <h2>CSS Nedir?</h2>
+            <p>CSS (Cascading Style Sheets), HTML elementlerinin ekranda nasıl görüneceğini belirleyen stil dosyasıdır.</p>
+            <p>Örneğin <code>color: red;</code> kodu yazının rengini kırmızı yapar.</p>
+
+            <h2>Position Sticky Örneği</h2>
+            <p>Şu an okuduğunuz başlıklar (h2 etiketleri), aşağıya kaydırdığınızda üst kısma yapışacaktır. Bu özellik <code>position: sticky;</code> ile sağlanmıştır.</p>
+
+            <h2>Responsive Yapı</h2>
+            <p>Tarayıcı penceresini küçülttüğünüzde (mobil görünüm), sol menü alta veya üste geçecek şekilde düzenlenmiştir. Bu işlem <code>@media</code> sorguları ile yapılmıştır.</p>
+            
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, alias animi at atque commodi consequuntur culpa cupiditate delectus dicta dignissimos doloremque doloribus ducimus ea eius eligendi error esse est et eum eveniet ex expedita facere facilis fuga fugiat hic id illum impedit in incidunt inventore ipsa ipsam iste itaque iure iusto labore laboriosam laborum laudantium libero magnam magni maiores maxime minima minus modi molestiae mollitia nam natus necessitatibus nemo neque nesciunt nihil nisi nobis non nostrum nulla numquam obcaecati odio officia officiis omnis optio pariatur perferendis perspiciatis placeat porro possimus praesentium provident quae quam quas qui quia quibusdam quidem quis quisquam quo quod quos ratione recusandae reiciendis rem repellat reprehenderit repudiandae rerum saepe sapiente sequi similique sint sit soluta sunt suscipit tempora tempore tenetur totam ullam unde ut vel veniam veritatis vero vitae voluptas voluptate voluptatem voluptatum? A accusamus adipisci alias aliquid amet animi aperiam architecto asperiores aspernatur assumenda at atque aut autem beatae blanditiis commodi consectetur consequuntur corporis culpa cupiditate debitis delectus deleniti deserunt dicta distinctio dolor dolore dolorem doloremque dolores doloribus ducimus ea eaque earum eius eligendi enim eos error esse est et eum eveniet ex excepturi exercitationem expedita explicabo facere facilis fuga fugiat fugit harum hic id illum impedit in incidunt inventore ipsa ipsam iste itaque iure iusto labore laboriosam laborum laudantium libero magnam magni maiores maxime minima minus modi molestiae mollitia nam natus necessitatibus nemo neque nesciunt nihil nisi nobis non nostrum nulla numquam obcaecati odio officia officiis omnis optio pariatur perferendis perspiciatis placeat porro possimus praesentium provident quae quam quas qui quia quibusdam quidem quis quisquam quo quod quos ratione recusandae reiciendis rem repellat reprehenderit repudiandae rerum saepe sapiente sequi similique sint sit soluta sunt suscipit tempora tempore tenetur totam ullam unde ut vel veniam veritatis vero vitae voluptas voluptate voluptatem voluptatum?</p>
+        </div>
+    </div>
+
+</body>
+</html>

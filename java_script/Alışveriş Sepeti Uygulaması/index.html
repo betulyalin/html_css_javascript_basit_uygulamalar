@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Market v2</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; gap: 20px; padding: 20px; background-color: #fce4ec; }
+        .products-container { flex: 2; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .card img { width: 100px; height: 100px; object-fit: contain; }
+        .price { font-size: 18px; color: #d81b60; font-weight: bold; }
+        button { background: #d81b60; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; }
+        button:hover { background: #ad1457; }
+        .cart-container { flex: 1; background: white; padding: 20px; border-radius: 8px; height: fit-content; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 10px 0; }
+        .remove-btn { background: #ff5252; width: auto; padding: 5px 10px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="products-container">
+        <h1>Ürünler</h1>
+        <div id="urun-listesi" class="product-grid"></div>
+    </div>
+
+    <div class="cart-container">
+        <h2>Sepet (<span id="sepet-adet">0</span>)</h2>
+        <div id="sepet-listesi"></div>
+        <div style="margin-top: 20px; text-align: right; font-weight: bold;">
+            Toplam: <span id="toplam-fiyat">0.00</span> TL
+        </div>
+        <button onclick="sepetiBosalt()" style="background: #333;">Sepeti Temizle</button>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

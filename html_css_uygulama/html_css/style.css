@@ -1,0 +1,54 @@
+/* Tüm sayfadaki varsayılan ayarlar */
+* {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Başlıklara özel font */
+h3 {
+    font-family: 'Lobster', cursive;
+    color: #11f578;
+}
+
+/* Ana Kapsayıcı Kart */
+.yatay-alan {
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #a72828;
+    border-radius: 15px;
+}
+
+/* Flexbox ile yan yana dizilim */
+.flex-yap {
+    display: flex;
+    align-items: center;
+}
+
+/* Resim ayarları */
+.blog-resim {
+    max-width: 250px;
+    border-radius: 10px;
+}
+
+/* Yazı alanı boşluğu */
+.sağ-alan {
+    margin-left: 20px;
+}
+
+/* Buton Tasarımı */
+.btn-devam {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Üzerine gelince buton rengi değişsin */
+.btn-devam:hover {
+    background-color: #2980b9 !important;
+}

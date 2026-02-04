@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hafıza Oyunu</title>
+    <style>
+        body { background: #222; display: flex; flex-direction: column; align-items: center; font-family: sans-serif; color: white; }
+        .grid { display: grid; grid-template-columns: repeat(4, 100px); gap: 10px; margin-top: 20px; }
+        .kart { 
+            width: 100px; height: 100px; background-color: #333; 
+            display: flex; justify-content: center; align-items: center; 
+            font-size: 40px; cursor: pointer; border-radius: 10px; 
+            user-select: none; 
+        }
+        .acik { background-color: white; transform: rotateY(180deg); transition: 0.3s; }
+        .eslesti { background-color: #27ae60; cursor: default; }
+    </style>
+</head>
+<body>
+    <h1>Skor: <span id="skor">0</span></h1>
+    <div class="grid" id="oyun-alani"></div>
+    <button onclick="oyunuBaslat()" style="margin-top:20px; padding:10px;">Yeniden Başlat</button>
+    <script src="script.js"></script>
+</body>
+</html>

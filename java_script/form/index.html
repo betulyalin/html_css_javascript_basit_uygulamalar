@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Doğrulama</title>
+</head>
+<body>
+
+    <div class="container">
+        <form name="form1" action="gonder.php" method="POST" onsubmit="return dogrula()">
+            
+            <input type="text" name="isim" placeholder="İsminizi girin">
+            
+            <button type="submit">Gönder</button>
+        
+        </form>
+    </div>
+    <script>
+        function dogrula() {
+            var form = document.forms["form1"];
+
+            var deger = form["isim"].value;
+
+            if (deger == "") {
+                alert("İsim alanı boş bırakılamaz...");
+                return false; 
+            }
+
+            return true; 
+        }
+    </script>
+//bodynin bitişinden hemen önce kullanılır script 
+//ctrl+ö toplu yorum satırı yapar ya da /*..............*/ 
+
+</body>
+</html>

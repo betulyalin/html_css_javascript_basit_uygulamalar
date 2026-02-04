@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt Formu</title>
+</head>
+<body>
+
+    <h1>Kayıt Ol</h1>
+    <hr>
+
+    <form action="kayit.php">
+        
+        <h4>Hesap Bilgileriniz</h4>
+        <p>
+            Kullanıcı Adı: <input type="text" name="username" placeholder="Kullanıcı adı giriniz" required>
+        </p>
+        <p>
+            E-posta: <input type="email" name="email" placeholder="E-posta giriniz" required>
+        </p>
+        <p>
+            Parola: <input type="password" name="password" placeholder="Parola giriniz" required>
+        </p>
+
+        <h4>Kişisel Bilgileriniz</h4>
+        <p>
+            Ad Soyad: <input type="text" name="adsoyad">
+        </p>
+        <p>
+            Şehir: 
+            <select name="sehir">
+                <option value="">Seçiniz</option>
+                <option value="istanbul">İstanbul</option>
+                <option value="ankara">Ankara</option>
+                <option value="kocaeli">Kocaeli</option>
+            </select>
+        </p>
+        <p>
+            Cinsiyet: 
+            <input type="radio" name="cinsiyet" value="erkek"> Erkek
+            <input type="radio" name="cinsiyet" value="kadin"> Kadın
+        </p>
+        <p>
+            Hobileriniz: 
+            <input type="checkbox" name="hobi" value="sinema"> Sinema
+            <input type="checkbox" name="hobi" value="spor"> Spor
+            <input type="checkbox" name="hobi" value="kitap"> Kitap
+        </p>
+
+        <input type="submit" value="Kaydet">
+        <input type="reset" value="Temizle">
+
+    </form>
+
+</body>
+</html>
